@@ -1,0 +1,71 @@
+{
+  "method": "POST",
+  "parameters": [
+    {
+      "name": "username",
+      "type": "string",
+      "required": true,
+      "descriptionZh": "视频号 finder username（v2_…@finder 格式）",
+      "descriptionEn": "WeChat Channels finder username (v2_…@finder format)",
+      "example": "v2_060000231003b20faec8c6e4811dc1d4c602ee30b0771bbcf220c67926bb76ab7702ac335a53@finder",
+      "in": "body"
+    },
+    {
+      "name": "last_buffer",
+      "type": "string | null",
+      "required": false,
+      "descriptionZh": "翻页游标（base64），首页留空",
+      "descriptionEn": "Pagination cursor (base64), leave empty for first page",
+      "example": "",
+      "in": "body"
+    },
+    {
+      "name": "raw",
+      "type": "boolean",
+      "required": false,
+      "descriptionZh": "True=原始响应；False=精简解析结构（推荐做媒体下载）",
+      "descriptionEn": "True=raw response; False=simplified parsed structure (recommended for media download)",
+      "example": "",
+      "in": "body"
+    }
+  ],
+  "requestBodyRequired": true,
+  "requestBodySchema": {
+    "properties": {
+      "username": {
+        "type": "string",
+        "maxLength": 256,
+        "minLength": 10,
+        "pattern": "^v2_[0-9a-fA-F]+@finder$",
+        "title": "Username",
+        "description": "视频号 finder username（v2_…@finder 格式）/WeChat Channels finder username (v2_…@finder format)",
+        "example": "v2_060000231003b20faec8c6e4811dc1d4c602ee30b0771bbcf220c67926bb76ab7702ac335a53@finder"
+      },
+      "last_buffer": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/=_-]*$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Last Buffer",
+        "description": "翻页游标（base64），首页留空/Pagination cursor (base64), leave empty for first page",
+        "default": ""
+      },
+      "raw": {
+        "type": "boolean",
+        "title": "Raw",
+        "description": "True=原始响应；False=精简解析结构（推荐做媒体下载）/True=raw response; False=simplified parsed structure (recommended for media download)",
+        "default": true
+      }
+    },
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "title": "FetchUserVideosRequest"
+  }
+}
